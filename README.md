@@ -1,20 +1,41 @@
-# P6 – End-User Feedback and Prototype Testing Evidence
+# Iteration 01 – Baseline Prototype (Marian Institute)
 
-This folder contains the P6 evidence pack for the Marian Institute Smart Classroom Environment Monitoring and Energy-Awareness System.
+## Purpose
+This folder preserves the supplied baseline project files and technical screenshots for the Marian Institute Smart Classroom Environment Monitoring and Energy-Awareness System. It is the comparison point for later development iterations.
 
-## Contents
-- `Marian_Institute_P6_Feedback_and_Testing_Evidence.docx` – evidence report, questionnaire overview, provisional response analysis, qualitative themes, screenshot inventory, limitations and recommended follow-up testing.
-- `questionnaire/` – original questionnaire and submitted response record (upload only after checking privacy and permission).
-- `prototype_screenshots/` – technical screenshots supplied for the prototype.
-- `verified_participant_records/` – reserved for genuine, permissioned and anonymised user-testing records.
-- `retesting-results/` – reserved for actual retesting evidence after improvements.
+## Supplied baseline source files
+- `source/node-red/Marian_Smart_Classroom_Node_RED_Flow.json` – supplied Node-RED flow export.
+- `source/dashboard/Marian_Smart_Classroom_Dashboard_2026.html` – supplied standalone HTML dashboard.
+- `source/firmware/` – reserved for the actual ESP32 Arduino `.ino` firmware. **No `.ino` file was included in the uploads for this package; add the genuine firmware file when available. No substitute code has been fabricated.**
 
-## Evidence integrity note
-The supplied response document includes P04, explicitly labelled as a fictional simulated example for which no test was conducted. P04 is excluded from the provisional four-record calculations in the report. The other four records still require verification of their origin and confirmation that participants actually interacted with the prototype. The original five-response aggregate table includes P04 and must not be presented as five genuine participants.
+## Technical configuration visible in supplied files
+- MQTT topic: `marian-institute/katunayake/classroom01/telemetry/mi45`
+- MQTT broker in the Node-RED flow: `broker.hivemq.com`, port `1883`
+- Browser dashboard WebSocket broker: `wss://broker.hivemq.com:8884/mqtt`
+- Dashboard subscribes directly to MQTT over WebSocket. Node-RED separately receives and processes MQTT messages.
+- Dashboard displays temperature (°C), humidity (%), light sensor raw ADC, PIR motion status, alerts, energy-awareness recommendations, last-update time and latest payload.
+- Node-RED flow parses JSON and derives temperature, humidity, light and motion status, alerts and recommendations.
+- The Node-RED flow includes example thresholds: temperature >= 30, humidity >= 70 and light raw ADC < 1000. The supplied HTML dashboard uses its own light threshold of < 1200. These are different values in the supplied files and should be checked/justified before claiming consistent behaviour.
 
-The 44 supplied screenshots mainly document technical prototype development and operation (simulation, wiring, code, MQTT/serial output, Node-RED-related views and dashboard screens). They do not, by themselves, prove that end-users completed hands-on tasks or questionnaires.
+## Screenshot evidence
+`evidence/screenshots/` contains the 44 original JPEG screenshots supplied in `iot screenshots.zip`. They are retained with their original filenames. They should be individually reviewed and captions added only where the screenshot content has been confirmed. These are technical development screenshots; they do not automatically prove end-user testing.
 
-Do not upload identifiable participant information or photographs without permission. Do not invent participant dates, consent, test results, observations or historical development evidence.
+## Test records
+`evidence/test-records/` contains a baseline test record template. Fill in actual test dates, observed results and evidence references after repeating the tests. Do not claim a test passed unless it was performed and observed.
 
-## Recommended next evidence
-Conduct and document genuine task-based testing with 3–5 representative users, retain anonymised completed forms, record actual observations and dates, implement changes based on the feedback, and add real retesting evidence.
+## Baseline limitations to preserve accurately
+- The project is a Wokwi simulation; the supplied evidence does not establish physical deployment or calibrated physical sensor accuracy.
+- LDR output is raw ADC, not lux.
+- PIR indicates movement; it does not count people or confirm an empty classroom.
+- Recommendations are advisory; the prototype does not automatically switch lights or fans.
+- No measured electricity consumption or energy savings are established.
+- The MQTT configuration uses a public broker without TLS in the Node-RED connection shown; do not describe it as production-secure.
+- The uploaded HTML already contains explanatory notes about raw ADC, PIR limitations and advisory recommendations. Preserve this exact supplied file as the baseline; do not claim those notes were introduced in a later iteration unless you have an earlier authentic version showing otherwise.
+
+## Missing evidence to add
+1. The genuine ESP32 `.ino` source file used for this baseline.
+2. Actual test execution records (date, test inputs/actions, expected result, observed result, pass/fail, screenshot filename).
+3. If available, original Wokwi project export/link and any version evidence showing when this baseline was captured.
+
+## Version-control integrity
+This folder is a snapshot of the files supplied for Iteration 01. Upload it as a new GitHub commit with a truthful commit message. Do not backdate commits or state that the source files were captured earlier than they were.
